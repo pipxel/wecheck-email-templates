@@ -2,6 +2,7 @@ import {
     Button,
     Heading,
     Hr,
+    Link,
     Section,
     Text,
 } from "@react-email/components";
@@ -9,43 +10,49 @@ import * as React from "react";
 import WeCheckLayout from "../components/WeCheckLayout";
 
 interface ContactOwnerProps {
-    ownerName?: string;
     senderName?: string;
-    senderEmail?: string;
     message?: string;
-    actionLink?: string;
+    organization?: string;
+    phone?: string;
+    email?: string;
 }
 
 export const ContactOwner = ({
-    ownerName = "Owner",
-    senderName = "Jane Doe",
-    senderEmail = "jane@example.com",
-    message = "I have a question about the recent compliance report for Project Alpha.",
-    actionLink = "https://wecheck.com/messages/inbox",
+    senderName = "[User Name]",
+    message = "[User's Message]",
+    organization = "[Organization]",
+    phone = "[Phone]",
+    email = "[Email]",
 }: ContactOwnerProps) => {
     return (
-        <WeCheckLayout previewText={`New message from ${senderName} regarding your project`}>
+        <WeCheckLayout previewText={`New incoming message from ${senderName}`}>
             <Heading style={h1}>
-                New Message for Project Owner
+                New incoming message from<br />
+                {senderName}
             </Heading>
-            <Text style={text}>Hello {ownerName},</Text>
             <Text style={text}>
-                You have received a new message from <strong>{senderName}</strong> ({senderEmail}) regarding one of your managed projects.
+                {message}
             </Text>
-            <Section style={quoteBox}>
-                <Text style={quoteText}>"{message}"</Text>
+
+            <Section style={detailsContainer}>
+                <Text style={detailLabel}>Organization</Text>
+                <Text style={detailValue}>{organization}</Text>
+                <Hr style={subHdivider} />
+
+                <Text style={detailLabel}>Phone Number</Text>
+                <Text style={detailValue}>{phone}</Text>
+                <Hr style={subHdivider} />
+
+                <Text style={detailLabel}>Email</Text>
+                <Text style={detailValue}><Link href={`mailto:${email}`} style={link}>{email}</Link></Text>
+                <Hr style={subHdivider} />
             </Section>
+
             <Section style={btnContainer}>
-                <Button style={button} href={actionLink}>
-                    Reply to Message
+                <Button style={button} href={`mailto:${email}`}>
+                    Reply to {senderName}
                 </Button>
             </Section>
-            <Text style={text}>
-                You can also view this message and your conversation history in the WeCheck dashboard.
-            </Text>
-            <Text style={footer}>
-                Sent via WeCheck Internal Messaging
-            </Text>
         </WeCheckLayout>
     );
 };
@@ -57,27 +64,31 @@ const h1 = {
     fontSize: "24px",
     fontWeight: "normal",
     textAlign: "left" as const,
-    margin: "30px 0",
+    margin: "30px 0 16px",
 };
 
 const text = {
     color: "#333",
     fontSize: "14px",
     lineHeight: "24px",
+    marginBottom: "32px",
 };
 
-const quoteBox = {
-    padding: "24px",
-    backgroundColor: "#f9f9f9",
-    borderLeft: "4px solid #eaeaea",
+const detailsContainer = {
     margin: "24px 0",
 };
 
-const quoteText = {
+const detailLabel = {
+    color: "#333",
+    fontSize: "18px",
+    fontWeight: "normal",
+    margin: "16px 0 4px",
+};
+
+const detailValue = {
     fontSize: "14px",
-    fontStyle: "italic",
     color: "#555",
-    margin: "0",
+    margin: "0 0 16px 0",
 };
 
 const btnContainer = {
@@ -98,20 +109,12 @@ const button = {
     lineHeight: "100%",
 };
 
-const hr = {
+const subHdivider = {
     borderColor: "#eaeaea",
-    margin: "20px 0",
+    margin: "16px 0",
 };
 
-const footer = {
-    marginTop: "32px",
-    color: "#666666",
-    fontSize: "12px",
-    lineHeight: "24px",
+const link = {
+    color: "#067df7",
+    textDecoration: "none",
 };
-
-
-
-
-
-

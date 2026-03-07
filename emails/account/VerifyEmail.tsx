@@ -22,24 +22,30 @@ export const VerifyEmail = ({
     return (
         <WeCheckLayout previewText="Welcome to WeCheck! Please verify your email.">
             <Heading style={h1}>
-                Verify your email
+                Hi {username},
             </Heading>
-            <Text style={text}>Hello {username},</Text>
             <Text style={text}>
-                Thanks for signing up for WeCheck! To get started, please use the verification code below or click the button to verify your email address.
+                Welcome to WeCheck. To get started securely, please verify your email address.
+            </Text>
+            <Text style={{ ...text, fontSize: "14px", fontWeight: "bold", margin: "24px 0 8px" }}>
+                Verification Code
             </Text>
             <Section style={codeContainer}>
                 <Text style={codeText}>{verificationCode}</Text>
             </Section>
+            <Text style={text}>
+                Click the button below to autofill your code and seamlessly continue your setup.
+            </Text>
             <Section style={btnContainer}>
                 <Button style={button} href={actionLink}>
                     Verify Email
                 </Button>
             </Section>
             <Text style={text}>
-                If you didn't create an account, you can safely ignore this email.
+                Best,<br />
+                The WeCheck Team
             </Text>
-            
+
         </WeCheckLayout>
     );
 };

@@ -22,9 +22,9 @@ export const RecoverPassword = ({
             <Heading style={h1}>
                 Password Reset Request
             </Heading>
-            <Text style={text}>Hello {username},</Text>
+            <Text style={text}>Hi {username},</Text>
             <Text style={text}>
-                We received a request to reset the password for your WeCheck account. If you made this request, click the button below to choose a new password.
+                We received a request to reset your WeCheck password. You can securely reset it by clicking the button below. If you didn't request this change, you can safely ignore this email.
             </Text>
             <Section style={btnContainer}>
                 <Button style={button} href={actionLink}>
@@ -32,10 +32,8 @@ export const RecoverPassword = ({
                 </Button>
             </Section>
             <Text style={text}>
-                If you did not request a password reset, you can safely ignore this email. Your password will not change until you access the link above and create a new one.
-            </Text>
-            <Text style={footer}>
-                This link will expire in 1 hour for security reasons.
+                Best,<br />
+                The WeCheck Team
             </Text>
         </WeCheckLayout>
     );

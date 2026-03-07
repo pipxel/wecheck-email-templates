@@ -1,6 +1,7 @@
 import {
     Heading,
     Hr,
+    Link,
     Section,
     Text,
 } from "@react-email/components";
@@ -21,21 +22,17 @@ export const ComplianceCopy = ({
     return (
         <WeCheckLayout previewText={`Copy of your compliance submission for ${projectName}`}>
             <Heading style={h1}>
-                Compliance Submission Copy: <strong>{projectName}</strong>
+                Hi {username},
             </Heading>
-            <Text style={text}>Hello {username},</Text>
             <Text style={text}>
-                This is a record of your compliance submission for the project <strong>{projectName}</strong>, submitted on <strong>{submissionDate}</strong>.
+                Please find your signed WeCheck consent form attached to this email.
             </Text>
-            <Section style={box}>
-                <Text style={statusTitle}>Submission Status</Text>
-                <Text style={statusValue}>PENDING REVIEW</Text>
-            </Section>
             <Text style={text}>
-                Our team will review your submission and notify you if any further action is required. We typically process submissions within 3-5 business days.
+                If you have any questions or need further assistance, please contact us at <Link href="mailto:info@wecheck.ai" style={link}>info@wecheck.ai</Link>.
             </Text>
-            <Text style={footer}>
-                This is an automated notification. Please do not reply to this email.
+            <Text style={text}>
+                Best,<br />
+                The WeCheck Team
             </Text>
         </WeCheckLayout>
     );
@@ -82,6 +79,11 @@ const statusValue = {
 const hr = {
     borderColor: "#eaeaea",
     margin: "20px 0",
+};
+
+const link = {
+    color: "#067df7",
+    textDecoration: "none",
 };
 
 const footer = {

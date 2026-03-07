@@ -1,7 +1,6 @@
 import {
     Button,
     Heading,
-    Hr,
     Section,
     Text,
 } from "@react-email/components";
@@ -10,37 +9,40 @@ import WeCheckLayout from "../components/WeCheckLayout";
 
 interface ComplianceRequiredCustomSkaddenProps {
     username?: string;
-    projectName?: string;
-    skaddenRequirement?: string;
+    searchType?: string;
     actionLink?: string;
 }
 
 export const ComplianceRequiredCustomSkadden = ({
-    username = "Partner",
-    projectName = "Global M&A",
-    skaddenRequirement = "Section 4(a) Certification",
+    username = "[Subject Name]",
+    searchType = "Adverse Media Search",
     actionLink = "https://wecheck.com/compliance/skadden",
 }: ComplianceRequiredCustomSkaddenProps) => {
     return (
-        <WeCheckLayout previewText={`Skadden Compliance Required: ${projectName}`}>
+        <WeCheckLayout previewText={`Action Required: ${searchType} Consent`}>
             <Heading style={h1}>
-                Skadden Compliance Required
+                Hi {username},
             </Heading>
-            <Text style={text}>Dear {username},</Text>
             <Text style={text}>
-                This is a tailored notification regarding specific compliance requirements for your project <strong>{projectName}</strong>.
-                As part of the Skadden partnership oversight, you are required to complete the <strong>{skaddenRequirement}</strong>.
+                Report Being Prepared For:
+            </Text>
+            <Heading as="h2" style={h2}>
+                {searchType}
+            </Heading>
+            <Text style={text}>
+                Skadden, Arps, Meagher and Flom LLP (“Skadden” or “Firm”) has partnered with WeCheck, Inc. (“WeCheck”) to perform social media and other media searches as part of the firm's digital footprint process. Your consent is required before WeCheck can prepare a report.
+            </Text>
+            <Text style={text}>
+                Please click the link below to review the relevant disclosures and provide your consent.
             </Text>
             <Section style={btnContainer}>
                 <Button style={button} href={actionLink}>
-                    Complete Skadden Compliance
+                    Disclosures and Consent
                 </Button>
             </Section>
             <Text style={text}>
-                Please ensure this is addressed promptly to avoid any administrative delays in your project reporting.
-            </Text>
-            <Text style={footer}>
-                On behalf of Skadden.
+                Best,<br />
+                The WeCheck Team
             </Text>
         </WeCheckLayout>
     );
@@ -53,13 +55,22 @@ const h1 = {
     fontSize: "24px",
     fontWeight: "normal",
     textAlign: "left" as const,
-    margin: "30px 0",
+    margin: "30px 0 16px",
+};
+
+const h2 = {
+    color: "#333",
+    fontSize: "20px",
+    fontWeight: "normal",
+    textAlign: "left" as const,
+    margin: "16px 0",
 };
 
 const text = {
-    color: "#333",
+    color: "#555",
     fontSize: "14px",
     lineHeight: "24px",
+    margin: "16px 0",
 };
 
 const btnContainer = {
@@ -79,21 +90,3 @@ const button = {
     padding: "12px 20px",
     lineHeight: "100%",
 };
-
-const hr = {
-    borderColor: "#eaeaea",
-    margin: "20px 0",
-};
-
-const footer = {
-    marginTop: "32px",
-    color: "#666666",
-    fontSize: "12px",
-    lineHeight: "24px",
-};
-
-
-
-
-
-

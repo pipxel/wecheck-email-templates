@@ -21,20 +21,13 @@ export const PasswordUpdated = ({
             <Heading style={h1}>
                 Password Updated
             </Heading>
-            <Text style={text}>Hello {username},</Text>
+            <Text style={text}>Hi {username},</Text>
             <Text style={text}>
-                The password for your WeCheck account was successfully updated on <strong>{updateTime}</strong>.
+                Your WeCheck password was successfully updated. If you did not make this change, please contact our support team immediately to secure your account.
             </Text>
-            <Section style={box}>
-                <Text style={infoText}>
-                    If you performed this action, no further steps are required.
-                </Text>
-            </Section>
             <Text style={text}>
-                <strong>Didn't make this change?</strong> If you did not update your password, your account may have been compromised. Please contact our security team immediately at <strong>security@wecheck.com</strong>.
-            </Text>
-            <Text style={footer}>
-                This is an automated security notification. If you have questions, please contact our security team at security@wecheck.com.
+                Best,<br />
+                The WeCheck Team
             </Text>
         </WeCheckLayout>
     );

@@ -28,9 +28,9 @@ export const InvitationAlert = ({
             <Heading style={h1}>
                 Invitation Expiring Soon
             </Heading>
-            <Text style={text}>Hello {recipientName},</Text>
+            <Text style={text}>Hi {recipientName},</Text>
             <Text style={text}>
-                This is a final reminder that your invitation from <strong>{senderName}</strong> to join the <strong>{teamName}</strong> team on WeCheck is set to expire on <strong>{expirationDate}</strong>.
+                This is a final reminder that your invitation from <strong>{senderName}</strong> to join the <strong>{teamName}</strong> team expires on <strong>{expirationDate}</strong>.
             </Text>
             <Section style={btnContainer}>
                 <Button style={button} href={actionLink}>
@@ -38,10 +38,11 @@ export const InvitationAlert = ({
                 </Button>
             </Section>
             <Text style={text}>
-                Don't miss out on collaborating with your team! If you need a new invitation after this one expires, you'll need to contact your administrator.
+                If this invite expires, you will need to request a new one from your administrator.
             </Text>
-            <Text style={footer}>
-                Security &bull; Collaboration &bull; WeCheck
+            <Text style={text}>
+                Best,<br />
+                The WeCheck Team
             </Text>
         </WeCheckLayout>
     );
@@ -84,13 +85,6 @@ const button = {
 const hr = {
     borderColor: "#eaeaea",
     margin: "20px 0",
-};
-
-const footer = {
-    marginTop: "32px",
-    color: "#666666",
-    fontSize: "12px",
-    lineHeight: "24px",
 };
 
 

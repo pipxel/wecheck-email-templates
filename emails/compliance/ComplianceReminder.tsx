@@ -10,36 +10,35 @@ import WeCheckLayout from "../components/WeCheckLayout";
 
 interface ComplianceReminderProps {
     username?: string;
-    projectName?: string;
     daysRemaining?: number;
     actionLink?: string;
 }
 
 export const ComplianceReminder = ({
     username = "User",
-    projectName = "Project Alpha",
     daysRemaining = 3,
     actionLink = "https://wecheck.com/compliance",
 }: ComplianceReminderProps) => {
     return (
-        <WeCheckLayout previewText={`Reminder: ${daysRemaining} days left for ${projectName} compliance`}>
+        <WeCheckLayout previewText={`Reminder: ${daysRemaining} days left to provide consent`}>
             <Heading style={h1}>
-                Compliance Reminder for <strong>{projectName}</strong>
+                Action Required: Consent Form Reminder
             </Heading>
-            <Text style={text}>Hello {username},</Text>
+            <Text style={text}>Hi {username},</Text>
             <Text style={text}>
-                This is a friendly reminder that you have <strong>{daysRemaining} days remaining</strong> to complete the required compliance documentation for your project <strong>{projectName}</strong>.
+                This is a friendly reminder that you have <strong>{daysRemaining} days left</strong> to review and sign the required FCRA consent form for your digital footprint report.
             </Text>
             <Section style={btnContainer}>
                 <Button style={button} href={actionLink}>
-                    Complete Compliance
+                    Sign the Documents
                 </Button>
             </Section>
             <Text style={text}>
-                Ensuring your compliance is up to date helps maintain the security and integrity of your work.
+                Your prompt attention is necessary to finalize this process securely.
             </Text>
-            <Text style={footer}>
-                Manage notification settings in your dashboard.
+            <Text style={text}>
+                Best,<br />
+                The WeCheck Team
             </Text>
         </WeCheckLayout>
     );

@@ -10,42 +10,78 @@ import * as React from "react";
 import WeCheckLayout from "../components/WeCheckLayout";
 
 interface PublicContactOwnerProps {
-    ownerName?: string;
-    senderName?: string;
-    projectUrl?: string;
-    message?: string;
-    actionLink?: string;
+    firstName?: string;
+    lastName?: string;
+    workEmail?: string;
+    phone?: string;
+    companyName?: string;
+    companyAddress?: string;
+    estimatedReports?: string;
+    comment?: string;
 }
 
 export const PublicContactOwner = ({
-    ownerName = "Owner",
-    senderName = "Anonymous User",
-    projectUrl = "https://wecheck.com/p/project-alpha",
-    message = "Hello, I noticed your project is public and I have a question about your compliance standards.",
-    actionLink = "https://wecheck.com/messages/public-inbox",
+    firstName = "[Name]",
+    lastName = "[Last Name]",
+    workEmail = "[Work Email]",
+    phone = "[Phone]",
+    companyName = "[Company Name]",
+    companyAddress = "[Company Address]",
+    estimatedReports = "[Number of annual estimated reports]",
+    comment = "[Comment]",
 }: PublicContactOwnerProps) => {
     return (
-        <WeCheckLayout previewText={`Public Inquiry: New message regarding ${projectUrl}`}>
+        <WeCheckLayout previewText={`New Potential Customer Data: ${firstName} ${lastName}`}>
             <Heading style={h1}>
-                Public Inquiry Received
+                New Potential Customer Data!
             </Heading>
-            <Text style={text}>Hello {ownerName},</Text>
             <Text style={text}>
-                A visitor (<strong>{senderName}</strong>) has sent you a message through your public project profile at <Link href={projectUrl}>{projectUrl}</Link>.
+                Hi,<br />
+                I'm sharing the details of a new potential customer:
             </Text>
-            <Section style={quoteBox}>
-                <Text style={quoteText}>"{message}"</Text>
-            </Section>
+
+            <Text style={detailLabel}>Name</Text>
+            <Text style={detailValue}>{firstName}</Text>
+            <Hr style={subHdivider} />
+
+            <Text style={detailLabel}>Last Name</Text>
+            <Text style={detailValue}>{lastName}</Text>
+            <Hr style={subHdivider} />
+
+            <Text style={detailLabel}>Work Email</Text>
+            <Text style={detailValue}><Link href={`mailto:${workEmail}`} style={link}>{workEmail}</Link></Text>
+            <Hr style={subHdivider} />
+
+            <Text style={detailLabel}>Phone Number</Text>
+            <Text style={detailValue}>{phone}</Text>
+            <Hr style={subHdivider} />
+
+            <Text style={detailLabel}>Company Name</Text>
+            <Text style={detailValue}>{companyName}</Text>
+            <Hr style={subHdivider} />
+
+            <Text style={detailLabel}>Company Address</Text>
+            <Text style={detailValue}>{companyAddress}</Text>
+            <Hr style={subHdivider} />
+
+            <Text style={detailLabel}>Number of annual estimated reports</Text>
+            <Text style={detailValue}>{estimatedReports}</Text>
+            <Hr style={subHdivider} />
+
+            <Text style={detailLabel}>Comment</Text>
+            <Text style={detailValue}>{comment}</Text>
+            <Hr style={subHdivider} />
+
+            <Text style={text}>
+                Whenever you get a chance, it would be great if you could reach out to this customer to continue the sales process and offer any assistance they might need.
+            </Text>
             <Section style={btnContainer}>
-                <Button style={button} href={actionLink}>
-                    Review Inquiry
+                <Button style={button} href={`mailto:${workEmail}`}>
+                    Contact {firstName}
                 </Button>
             </Section>
             <Text style={text}>
-                Public inquiries are a great way to engage with the community and show your commitment to transparent compliance.
-            </Text>
-            <Text style={footer}>
-                Privacy Notice: Your personal email has not been shared with the sender.
+                Thanks!
             </Text>
         </WeCheckLayout>
     );
@@ -58,27 +94,27 @@ const h1 = {
     fontSize: "24px",
     fontWeight: "normal",
     textAlign: "left" as const,
-    margin: "30px 0",
+    margin: "30px 0 16px",
 };
 
 const text = {
-    color: "#333",
+    color: "#555",
     fontSize: "14px",
     lineHeight: "24px",
+    margin: "16px 0",
 };
 
-const quoteBox = {
-    padding: "24px",
-    backgroundColor: "#f9f9f9",
-    borderLeft: "4px solid #067df7",
-    margin: "24px 0",
+const detailLabel = {
+    color: "#333",
+    fontSize: "18px",
+    fontWeight: "normal",
+    margin: "16px 0 4px",
 };
 
-const quoteText = {
+const detailValue = {
     fontSize: "14px",
-    fontStyle: "italic",
     color: "#555",
-    margin: "0",
+    margin: "0 0 16px 0",
 };
 
 const btnContainer = {
@@ -99,20 +135,12 @@ const button = {
     lineHeight: "100%",
 };
 
-const hr = {
+const subHdivider = {
     borderColor: "#eaeaea",
-    margin: "20px 0",
+    margin: "16px 0",
 };
 
-const footer = {
-    marginTop: "32px",
-    color: "#666666",
-    fontSize: "12px",
-    lineHeight: "24px",
+const link = {
+    color: "#067df7",
+    textDecoration: "none",
 };
-
-
-
-
-
-

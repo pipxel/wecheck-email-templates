@@ -5,6 +5,7 @@ import {
     Hr,
     Html,
     Img,
+    Link,
     Preview,
     Section,
     Text,
@@ -39,7 +40,7 @@ export const WeCheckLayout = ({ previewText, children }: WeCheckLayoutProps) => 
                     {children}
                     <Hr style={footerHr} />
                     <Text style={footerText}>
-                        &copy; 2026 WeCheck Team
+                        &copy; 2026 WeCheck Team &bull; <Link href="mailto:info@wecheck.ai" style={footerLink}>info@wecheck.ai</Link>
                     </Text>
                 </Container>
             </Body>
@@ -60,7 +61,7 @@ const container = {
     padding: "20px 48px 48px",
     width: "580px",
     border: "1px solid #eaeaea",
-    borderRadius: "12px",
+    borderRadius: "16px",
     marginTop: "40px",
     marginBottom: "40px",
     backgroundColor: "#ffffff",
@@ -79,4 +80,9 @@ const footerText = {
     color: "#a1a1a1",
     fontSize: "12px",
     textAlign: "left" as const,
+};
+
+const footerLink = {
+    color: "#a1a1a1",
+    textDecoration: "underline",
 };

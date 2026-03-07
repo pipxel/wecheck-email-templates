@@ -1,7 +1,6 @@
 import {
     Button,
     Heading,
-    Hr,
     Section,
     Text,
 } from "@react-email/components";
@@ -9,37 +8,36 @@ import * as React from "react";
 import WeCheckLayout from "../components/WeCheckLayout";
 
 interface ReportCompliancePendingProps {
-    adminName?: string;
-    pendingCount?: number;
-    reportDate?: string;
+    username?: string;
     actionLink?: string;
 }
 
 export const ReportCompliancePending = ({
-    adminName = "Administrator",
-    pendingCount = 12,
-    reportDate = "March 2026",
-    actionLink = "https://wecheck.com/reports/compliance",
+    username = "User",
+    actionLink = "https://wecheck.com/compliance",
 }: ReportCompliancePendingProps) => {
     return (
-        <WeCheckLayout previewText={`Compliance Report: ${pendingCount} items pending for ${reportDate}`}>
+        <WeCheckLayout previewText={`Action Required: Pending documents to sign`}>
             <Heading style={h1}>
-                Compliance Status Report: <strong>{reportDate}</strong>
+                Compliance Pending
             </Heading>
-            <Text style={text}>Hello {adminName},</Text>
             <Text style={text}>
-                This is your summary report of pending compliance items for the current period. There are currently <strong>{pendingCount} projects</strong> with outstanding documentation or review requirements.
+                Hi {username},
+            </Text>
+            <Text style={text}>
+                We noticed that you still have pending documents to sign. We need these documents fully authorized before we can finalize your report.
+            </Text>
+            <Text style={text}>
+                Please click the button below to review and sign the required paperwork so we can proceed without delay.
             </Text>
             <Section style={btnContainer}>
                 <Button style={button} href={actionLink}>
-                    View Full Report
+                    Sign Pending Documents
                 </Button>
             </Section>
             <Text style={text}>
-                Regularly reviewing these items ensures your organization remains within established security and regulatory guidelines.
-            </Text>
-            <Text style={footer}>
-                Automated Compliance Reporting &bull; WeCheck Enterprise
+                Best,<br />
+                The WeCheck Team
             </Text>
         </WeCheckLayout>
     );
@@ -78,21 +76,3 @@ const button = {
     padding: "12px 20px",
     lineHeight: "100%",
 };
-
-const hr = {
-    borderColor: "#eaeaea",
-    margin: "20px 0",
-};
-
-const footer = {
-    marginTop: "32px",
-    color: "#666666",
-    fontSize: "12px",
-    lineHeight: "24px",
-};
-
-
-
-
-
-

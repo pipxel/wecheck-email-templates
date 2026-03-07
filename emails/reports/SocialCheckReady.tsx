@@ -10,34 +10,32 @@ import WeCheckLayout from "../components/WeCheckLayout";
 
 interface SocialCheckReadyProps {
     username?: string;
-    sourcePlatform?: string;
+    subjectName?: string;
     actionLink?: string;
 }
 
 export const SocialCheckReady = ({
-    username = "User",
-    sourcePlatform = "LinkedIn",
-    actionLink = "https://wecheck.com/social/results",
+    username = "[User Name]",
+    subjectName = "[Subject Name]",
+    actionLink = "https://wecheck.com/report/view",
 }: SocialCheckReadyProps) => {
     return (
-        <WeCheckLayout previewText={`Social Verification Results Ready: ${sourcePlatform}`}>
+        <WeCheckLayout previewText={`Report for ${subjectName} is ready for your review`}>
             <Heading style={h1}>
-                Social Check Results Ready
+                Report Ready
             </Heading>
-            <Text style={text}>Hello {username},</Text>
+            <Text style={text}>Hi {username},</Text>
             <Text style={text}>
-                Good news! The background verification check for your <strong>{sourcePlatform}</strong> profile has been completed.
+                The digital footprint report for <strong>{subjectName}</strong> is now ready for your review.
             </Text>
             <Section style={btnContainer}>
                 <Button style={button} href={actionLink}>
-                    View Verification Results
+                    View Report
                 </Button>
             </Section>
             <Text style={text}>
-                You can now review the findings and attach them to your active compliance sessions.
-            </Text>
-            <Text style={footer}>
-                Thank you for keeping your profile verified with WeCheck.
+                Best,<br />
+                The WeCheck Team
             </Text>
         </WeCheckLayout>
     );
@@ -80,13 +78,6 @@ const button = {
 const hr = {
     borderColor: "#eaeaea",
     margin: "20px 0",
-};
-
-const footer = {
-    marginTop: "32px",
-    color: "#666666",
-    fontSize: "12px",
-    lineHeight: "24px",
 };
 
 

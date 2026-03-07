@@ -1,6 +1,7 @@
 import {
     Button,
     Heading,
+    Hr,
     Link,
     Section,
     Text,
@@ -36,35 +37,27 @@ export const Invitation = ({
     return (
         <WeCheckLayout previewText={previewText}>
             <Heading style={h1}>
-                Join <strong>{teamName}</strong> on <strong>WeCheck</strong>
+                You're Invited to a Team on WeCheck
             </Heading>
-            <Text style={text}>Hello {username},</Text>
+            <Text style={text}>Hi,</Text>
             <Text style={text}>
-                <strong>{invitedByUsername}</strong> (
-                <Link href={`mailto:${invitedByEmail}`} style={link}>
-                    {invitedByEmail}
-                </Link>
-                ) has invited you to the <strong>{teamName}</strong> team on{" "}
-                <strong>WeCheck</strong>.
+                You've been invited by <strong>{invitedByEmail}</strong> to join their team on WeCheck.
+            </Text>
+            <Text style={text}>
+                To accept this invitation and get started, simply sign up using the email address to which this invite was sent.
             </Text>
             <Section style={btnContainer}>
                 <Button style={button} href={inviteLink}>
-                    Join the team
+                    Accept Invite
                 </Button>
             </Section>
             <Text style={text}>
-                or copy and paste this URL into your browser:{" "}
-                <Link href={inviteLink} style={link}>
-                    {inviteLink}
-                </Link>
+                Best,<br />
+                The WeCheck Team
             </Text>
+            <Hr style={hr} />
             <Text style={footer}>
-                This invitation was intended for <span>{username}</span>. This
-                invite was sent from <span style={black}>{inviteFromIp}</span> located in{" "}
-                <span style={black}>{inviteFromLocation}</span>. If you were not
-                expecting this invitation, you can ignore this email. If you are
-                concerned about your account's safety, please reply to this email to
-                get in touch with us.
+                If you do not recognize this invite, you can ignore this message.
             </Text>
         </WeCheckLayout>
     );
@@ -111,6 +104,11 @@ const button = {
     display: "inline-block",
     padding: "12px 20px",
     lineHeight: "100%",
+};
+
+const hr = {
+    borderColor: "#eaeaea",
+    margin: "20px 0",
 };
 
 const footer = {

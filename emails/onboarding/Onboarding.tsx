@@ -20,21 +20,19 @@ export const Onboarding = ({
     return (
         <WeCheckLayout previewText={`Welcome to WeCheck, ${username}! Let's get started.`}>
             <Heading style={h1}>
-                Welcome to <strong>WeCheck</strong>
+                Hi {username},
             </Heading>
-            <Text style={text}>Hello {username},</Text>
             <Text style={text}>
-                We're excited to help you streamline your compliance and verification workflows. To make the most of WeCheck, we've prepared a quick onboarding guide to get you up to speed.
+                Welcome to WeCheck! We're thrilled to have you on board.
             </Text>
-            <Section style={btnContainer}>
-                <Button style={button} href={actionLink}>
-                    Start Onboarding
-                </Button>
-            </Section>
             <Text style={text}>
-                In just a few minutes, you'll learn how to set up your first project, invite team members, and configure your automated checks.
+                We're here to help you seamlessly integrate background verification into your workflow. If you need any assistance getting started, just reply to this email.
             </Text>
-            </WeCheckLayout>
+            <Text style={text}>
+                Best,<br />
+                The WeCheck Team
+            </Text>
+        </WeCheckLayout>
     );
 };
 

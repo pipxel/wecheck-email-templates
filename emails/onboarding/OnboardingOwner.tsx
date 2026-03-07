@@ -10,36 +10,74 @@ import * as React from "react";
 import WeCheckLayout from "../components/WeCheckLayout";
 
 interface OnboardingOwnerProps {
-    ownerName?: string;
-    organizationName?: string;
-    actionLink?: string;
+    customerName?: string;
+    customerLastName?: string;
+    customerEmail?: string;
+    customerPhone?: string;
+    companyName?: string;
+    companyAddress?: string;
+    estimatedReports?: string;
+    comment?: string;
 }
 
 export const OnboardingOwner = ({
-    ownerName = "Admin",
-    organizationName = "Acme Corp",
-    actionLink = "https://wecheck.com/onboarding/owner",
+    customerName = "[Name]",
+    customerLastName = "[Last Name]",
+    customerEmail = "[Work Email]",
+    customerPhone = "[Phone]",
+    companyName = "[Company Name]",
+    companyAddress = "[Company Address]",
+    estimatedReports = "[Number of annual estimated reports]",
+    comment = "[Comment]",
 }: OnboardingOwnerProps) => {
     return (
-        <WeCheckLayout previewText={`Admin Setup: Welcome to WeCheck for ${organizationName}`}>
+        <WeCheckLayout previewText={`New Potential Customer Data: ${customerName} ${customerLastName}`}>
             <Heading style={h1}>
-                Setup <strong>{organizationName}</strong> on WeCheck
+                New Customer Registration
             </Heading>
-            <Text style={text}>Hello {ownerName},</Text>
-            <Text style={text}>
-                You've been designated as the primary administrator for <strong>{organizationName}</strong> on WeCheck.
-                Your first step is to configure your organization's global settings and security policies.
+            <Text style={text}>Hi Team,</Text>
+            <Text style={{ ...text, marginBottom: "32px" }}>
+                A new potential customer has joined WeCheck. Here are their details:
             </Text>
-            <Section style={btnContainer}>
-                <Button style={button} href={actionLink}>
-                    Complete Admin Setup
-                </Button>
-            </Section>
+
+            <Heading as="h2" style={h2}>Name</Heading>
+            <Text style={text}>{customerName}</Text>
+            <Hr style={hr} />
+
+            <Heading as="h2" style={h2}>Last Name</Heading>
+            <Text style={text}>{customerLastName}</Text>
+            <Hr style={hr} />
+
+            <Heading as="h2" style={h2}>Work Email</Heading>
+            <Text style={text}>{customerEmail}</Text>
+            <Hr style={hr} />
+
+            <Heading as="h2" style={h2}>Phone Number</Heading>
+            <Text style={text}>{customerPhone}</Text>
+            <Hr style={hr} />
+
+            <Heading as="h2" style={h2}>Company Name</Heading>
+            <Text style={text}>{companyName}</Text>
+            <Hr style={hr} />
+
+            <Heading as="h2" style={h2}>Company Address</Heading>
+            <Text style={text}>{companyAddress}</Text>
+            <Hr style={hr} />
+
+            <Heading as="h2" style={h2}>Number of annual estimated reports</Heading>
+            <Text style={text}>{estimatedReports}</Text>
+            <Hr style={hr} />
+
+            <Heading as="h2" style={h2}>Comment</Heading>
+            <Text style={text}>{comment}</Text>
+            <Hr style={hr} />
+
             <Text style={text}>
-                This setup ensures that all your team members follow the correct compliance protocols from day one.
+                Please review their profile and reach out promptly to guide them through our sales process.
             </Text>
-            <Text style={footer}>
-                Questions about organization setup? Contact <Link href="mailto:admin-support@wecheck.com" style={link}>admin-support@wecheck.com</Link>.
+            <Text style={text}>
+                Best,<br />
+                The WeCheck Team
             </Text>
         </WeCheckLayout>
     );
@@ -52,7 +90,15 @@ const h1 = {
     fontSize: "24px",
     fontWeight: "normal",
     textAlign: "left" as const,
-    margin: "30px 0",
+    margin: "30px 0 16px",
+};
+
+const h2 = {
+    color: "#333",
+    fontSize: "20px",
+    fontWeight: "normal",
+    textAlign: "left" as const,
+    margin: "24px 0 8px",
 };
 
 const text = {

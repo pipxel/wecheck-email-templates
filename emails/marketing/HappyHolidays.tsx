@@ -21,25 +21,16 @@ export const HappyHolidays = ({
     return (
         <WeCheckLayout previewText={`Warm Wishes for the Holidays from WeCheck!`}>
             <Section style={container}>
-                <Heading style={h1}>Happy Holidays, {username}!</Heading>
+                <Heading style={h1}>Happy Holidays from WeCheck AI</Heading>
                 <Text style={text}>
-                    As the year comes to a close, we wanted to take a moment to thank you for being a part of the <strong>WeCheck</strong> community.
-                </Text>
-                <Text style={text}>
-                    It's been an incredible {year}, and we're looking forward to being your partner in compliance and security for many more years to come.
-                </Text>
-                <Section style={divider}>
-                    <Text style={sparkle}>✨ &bull; ✨ &bull; ✨</Text>
-                </Section>
-                <Text style={text}>
-                    Wishing you a joyful holiday season and a prosperous New Year!
+                    Thank you for your <strong>trust and partnership</strong> — we're honored to be part of <strong>your journey.</strong> <strong>Wishing you</strong> and your loved ones a joyful <strong>holiday season</strong> and a prosperous <strong>new year!</strong> Here's to achieving <strong>even greater success</strong> together in <strong>{year}!</strong>
                 </Text>
                 <Text style={signature}>
-                    Warmly,<br />
+                    Best,<br />
                     The WeCheck Team
                 </Text>
             </Section>
-            
+
         </WeCheckLayout>
     );
 };

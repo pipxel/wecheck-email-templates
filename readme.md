@@ -12,8 +12,7 @@ emails/
 ├── components/       # Shared layout (WeCheckLayout.tsx)
 ├── marketing/        # Seasonal, promotional
 ├── onboarding/       # User and owner onboarding
-├── reports/          # Compliance reports
-├── social/           # Social check notifications
+├── reports/          # Compliance reports, social check notifications
 └── static/           # Logos and assets
 ```
 

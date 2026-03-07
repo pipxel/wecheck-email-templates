@@ -1,8 +1,5 @@
 import {
-    Button,
     Heading,
-    Hr,
-    Section,
     Text,
 } from "@react-email/components";
 import * as React from "react";
@@ -10,36 +7,39 @@ import WeCheckLayout from "../components/WeCheckLayout";
 
 interface OwnerComplianceReminderProps {
     ownerName?: string;
+    subjectName?: string;
     projectName?: string;
-    pendingChecks?: number;
-    actionLink?: string;
+    daysElapsed?: number;
 }
 
 export const OwnerComplianceReminder = ({
-    ownerName = "Project Owner",
+    ownerName = "User",
+    subjectName = "John Doe",
     projectName = "Main Repository",
-    pendingChecks = 5,
-    actionLink = "https://wecheck.com/owner/compliance",
+    daysElapsed = 3,
 }: OwnerComplianceReminderProps) => {
     return (
-        <WeCheckLayout previewText={`Owner Notice: ${pendingChecks} pending compliance checks for ${projectName}`}>
+        <WeCheckLayout previewText={`Notice: Consent Reminder Sent to ${subjectName}`}>
             <Heading style={h1}>
-                Pending Compliance Actions for <strong>{projectName}</strong>
+                Consent Reminder Sent to<br />
+                {subjectName}
             </Heading>
-            <Text style={text}>Hello {ownerName},</Text>
+            <Text style={text}>Hi {ownerName},</Text>
             <Text style={text}>
-                As the owner of <strong>{projectName}</strong>, this is a notice that there are currently <strong>{pendingChecks} pending compliance sessions</strong> that require your review or your team's attention.
+                This is a notification that we have sent a follow-up reminder to <strong>{subjectName}</strong> regarding their required digital footprint consent.
             </Text>
-            <Section style={btnContainer}>
-                <Button style={button} href={actionLink}>
-                    Review Pending Compliance
-                </Button>
-            </Section>
             <Text style={text}>
-                Keeping these checks up to date is essential for the overall compliance healthy of your organization.
+                It has been <strong>{daysElapsed} days</strong> since the initial consent request was sent, and they have not yet reviewed or signed the required form. We will continue to monitor this and notify you once they complete the process.
+            </Text>
+            <Text style={text}>
+                Keeping these checks up to date is essential for maintaining your organization's compliance health.
+            </Text>
+            <Text style={text}>
+                Best,<br />
+                The WeCheck Team
             </Text>
             <Text style={footer}>
-                You are receiving this as the designated owner of the project in WeCheck.
+                You are receiving this as a designated contact in WeCheck.
             </Text>
         </WeCheckLayout>
     );
@@ -61,38 +61,9 @@ const text = {
     lineHeight: "24px",
 };
 
-const btnContainer = {
-    textAlign: "left" as const,
-    margin: "32px 0",
-};
-
-const button = {
-    backgroundColor: "#000000",
-    borderRadius: "8px",
-    color: "#fff",
-    fontSize: "12px",
-    fontWeight: "500",
-    textDecoration: "none",
-    textAlign: "center" as const,
-    display: "inline-block",
-    padding: "12px 20px",
-    lineHeight: "100%",
-};
-
-const hr = {
-    borderColor: "#eaeaea",
-    margin: "20px 0",
-};
-
 const footer = {
     marginTop: "32px",
     color: "#666666",
     fontSize: "12px",
     lineHeight: "24px",
 };
-
-
-
-
-
-

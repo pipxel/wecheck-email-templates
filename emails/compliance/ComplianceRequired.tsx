@@ -25,23 +25,25 @@ export const ComplianceRequired = ({
     return (
         <WeCheckLayout previewText={`Action Required: Compliance for ${projectName}`}>
             <Heading style={h1}>
-                Compliance Required for <strong>{projectName}</strong>
+                Hi {username},
             </Heading>
-            <Text style={text}>Hello {username},</Text>
             <Text style={text}>
-                This is a notification that a new compliance check is required for your project <strong>{projectName}</strong>.
-                To maintain your status and ensure everything is up to date, please complete the required documentation by <strong>{complianceDeadline}</strong>.
+                WeCheck has received a request to perform a digital footprint report on your behalf. To proceed safely and securely, your consent is required under the Fair Credit Reporting Act (FCRA).
+            </Text>
+            <Text style={text}>
+                Please click the button below to review and sign the consent form. This step is necessary to finalize your report.
             </Text>
             <Section style={btnContainer}>
                 <Button style={button} href={actionLink}>
-                    Complete Compliance
+                    Sign the Documents
                 </Button>
             </Section>
             <Text style={text}>
-                If you have already submitted your documents, please disregard this email.
+                If you have any questions regarding this process, please contact us at <Link href="mailto:info@wecheck.ai" style={link}>info@wecheck.ai</Link>.
             </Text>
-            <Text style={footer}>
-                If you have questions, please reach out to <Link href="mailto:support@wecheck.com" style={link}>support@wecheck.com</Link>.
+            <Text style={text}>
+                Best,<br />
+                The WeCheck Team
             </Text>
         </WeCheckLayout>
     );
