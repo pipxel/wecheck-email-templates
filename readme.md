@@ -12,20 +12,19 @@ emails/
 ├── components/       # Shared layout (WeCheckLayout.tsx)
 ├── marketing/        # Seasonal, promotional
 ├── onboarding/       # User and owner onboarding
-├── reports/          # Compliance reports, social check notifications
+├── reports/          # Compliance reports, digital footprint notifications
 └── static/           # Logos and assets
 ```
 
 - `emails/components/WeCheckLayout.tsx` is the master layout. It controls the header, border styling, and the global copyright footer across all templates.
 
-## Local Development
+## Installation
 
-```sh
-npm install
-npm run dev
-```
+To integrate these templates directly into the main WeCheck application:
 
-Preview at [localhost:3000](http://localhost:3000).
+1. Drop the `wecheck-emails` directory into the main repository workspace.
+2. The folder includes a configured `package.json` that exposes it as the `wecheck-emails` package.
+3. Your workspace setup (Yarn, NPM, Turborepo) will automatically link it.
 
 ## Integration
 
@@ -56,16 +55,14 @@ Output will be written to the `out/` directory.
 2. **Map props to your data.** Each template defines a TypeScript interface for its dynamic values (e.g., `username`, `teamName`). Wire these to your backend models.
 3. **Set environment variables.** Ensure `VERCEL_URL` (or your equivalent) is configured so absolute URLs resolve correctly.
 
-## Adding or Modifying Templates
-
-To create a new template, duplicate an existing `.tsx` file, rename it, and update the content. The dev server picks up new files automatically.
+To create a new template, duplicate an existing `.tsx` file, rename it, and update the content. The dev server picks up new files automatically. You can spin up the visual dev server securely in this folder by running `npm run dev`.
 
 Global changes to the header, footer, or border styles should be made in `WeCheckLayout.tsx`. All templates inherit from it.
 
 ## Getting Started
 
 ```sh
-git clone <repo-url>
+git clone https://github.com/pipxel/wecheck-email-templates.git
 cd wecheck-emails
 npm install
 npm run dev
